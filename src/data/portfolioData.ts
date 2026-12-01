@@ -20,7 +20,7 @@ export const profile = {
   location: 'France · Remote across Europe (CET)',
   eyebrow: 'Currently working with Stellantis Group',
   // TODO: your Calendly / Cal.com link
-  bookingUrl: '[YOUR CALENDLY/CAL.COM LINK]',
+  bookingUrl: 'https://calendly.com/seifbgra/30min',
   // TODO: your professional email
   email: 'seifbgra@gmail.com',
   // TODO: e.g. https://www.linkedin.com/in/seif-bouguerra
