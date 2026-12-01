@@ -38,6 +38,6 @@ Only use anonymised or fictional data. Never publish employer or client data, sc
 **Netlify:** push to GitHub → app.netlify.com → *Add new site → Import from Git* → build command `npm run build`, publish directory `dist`.
 No Git? Run `npm run build` and drag the `dist` folder onto app.netlify.com/drop.
 
-**GitHub Pages:** `npm run build`, then publish `dist` (e.g. with the `gh-pages` package: `npx gh-pages -d dist`). Asset paths are relative (`base: './'` in `vite.config.ts`), so it works under a project sub-path.
+**GitHub Pages:** already set up in `.github/workflows/deploy.yml`. In the repo, open Settings → Pages → Source and pick **GitHub Actions**. Every push to `main` then rebuilds and publishes the site at `https://<user>.github.io/<repo>/`. Asset paths are relative (`base: './'`), so the sub-path works.
 
 Then connect your own domain (e.g. `yourname.eu`) in the host's domain settings.
