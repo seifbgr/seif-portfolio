@@ -1,0 +1,27 @@
+// Tool logos. Add a new one: drop an SVG in src/assets/logos and register it here.
+import powerbi from './assets/logos/powerbi.svg'
+import excel from './assets/logos/excel.svg'
+import sqlserver from './assets/logos/sqlserver.svg'
+import postgresql from './assets/logos/postgresql.svg'
+import python from './assets/logos/python.svg'
+import n8n from './assets/logos/n8n.svg'
+import make from './assets/logos/make.svg'
+import openai from './assets/logos/openai.svg'
+import azure from './assets/logos/azure.svg'
+import microsoft from './assets/logos/microsoft.svg'
+import slack from './assets/logos/slack.svg'
+import gmail from './assets/logos/gmail.svg'
+import sap from './assets/logos/sap.svg'
+import loom from './assets/logos/loom.svg'
+import googlesheets from './assets/logos/googlesheets.svg'
+import salesforce from './assets/logos/salesforce.svg'
+import oracle from './assets/logos/oracle.svg'
+import hubspot from './assets/logos/hubspot.svg'
+import odoo from './assets/logos/odoo.svg'
+import sage from './assets/logos/sage.svg'
+import shopify from './assets/logos/shopify.svg'
+import snowflake from './assets/logos/snowflake.svg'
+import outlook from './assets/logos/outlook.svg'
+
+export const logos = { powerbi, excel, sqlserver, postgresql, python, n8n, make, openai, azure, microsoft, slack, gmail, sap, loom, googlesheets, salesforce, oracle, hubspot, odoo, sage, shopify, snowflake, outlook }
+export type LogoKey = keyof typeof logos
