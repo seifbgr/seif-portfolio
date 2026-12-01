@@ -3,6 +3,8 @@ import { Maximize2, Minimize2, Pause, Play, RotateCcw } from 'lucide-react'
 
 export const STAGE_W = 960
 export const STAGE_H = 600
+/** Playback speed of all demo videos (1 = original timing). */
+export const SPEED = 1.6
 
 export type Caption = { at: number; text: string }
 
@@ -49,7 +51,7 @@ export default function Player({ duration, captions, render, label }: { duration
     const tick = (now: number) => {
       const dt = (now - last) / 1000
       last = now
-      setT((x) => (x + dt) % duration)
+      setT((x) => (x + dt * SPEED) % duration)
       raf = requestAnimationFrame(tick)
     }
     raf = requestAnimationFrame(tick)
@@ -84,7 +86,7 @@ export default function Player({ duration, captions, render, label }: { duration
           {playing ? <Pause size={14} className="fill-current" /> : <Play size={14} className="fill-current" />}
         </button>
         <p key={caption} className="min-w-0 flex-1 truncate text-sm font-medium">{caption}</p>
-        <span className="hidden shrink-0 text-xs tabular-nums text-slate-400 sm:block">{fmt(t)} / {fmt(duration)}</span>
+        <span className="hidden shrink-0 text-xs tabular-nums text-slate-400 sm:block">{fmt(t / SPEED)} / {fmt(duration / SPEED)}</span>
         <button onClick={() => { setT(0); setPlaying(true) }} className="grid h-8 w-8 shrink-0 place-items-center rounded-full hover:bg-white/10" aria-label="Restart"><RotateCcw size={14} /></button>
         <button onClick={() => { setFs((f) => !f); setPlaying(true) }} className="grid h-8 w-8 shrink-0 place-items-center rounded-full hover:bg-white/10" aria-label={fs ? 'Exit full screen' : 'Full screen'}>{fs ? <Minimize2 size={14} /> : <Maximize2 size={14} />}</button>
       </div>
